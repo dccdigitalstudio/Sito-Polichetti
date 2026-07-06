@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRD Edilizia Srl — Edilizia, Efficientamento Energetico, Fotovoltaico | Alpignano, Torino</title>
+<meta name="description" content="GRD Edilizia Srl di Alpignano (TO): edilizia generale, efficientamento energetico, installazione pannelli solari e pompe di calore. Sopralluogo gratuito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --anthracite:#1B1F23;
+    --anthracite-2:#252A30;
+    --paper:#EFF2ED;
+    --paper-2:#E4E8E0;
+    --amber:#F0A202;
+    --amber-dim:#c98801;
+    --leaf:#2E7D46;
+    --slate:#3A5A6B;
+    --red:#C1443C;
+    --ink:#1B1F23;
+    --line: rgba(27,31,35,0.12);
+    --line-light: rgba(255,255,255,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Work Sans', sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--amber-dim);
+  }
+  ::selection{background:var(--amber); color:var(--anthracite);}
+  :focus-visible{outline:3px solid var(--amber); outline-offset:2px;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(27,31,35,0.94);
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid var(--line-light);
+  }
+  .nav{
+    max-width:1180px; margin:0 auto; padding:0 28px;
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .brand{display:flex; flex-direction:column; color:#fff;}
+  .brand .name{font-family:'Space Grotesk'; font-weight:700; font-size:20px; letter-spacing:0.01em;}
+  .brand .name span{color:var(--amber);}
+  .brand .sub{font-family:'IBM Plex Mono'; font-size:10.5px; letter-spacing:0.12em; color:#9aa3ab; text-transform:uppercase; margin-top:1px;}
+  nav.links{display:flex; align-items:center; gap:30px;}
+  nav.links a{color:#e7e9e6; font-size:14.5px; font-weight:500; transition:color .2s;}
+  nav.links a:hover{color:var(--amber);}
+  .call-pill{
+    display:flex; align-items:center; gap:9px;
+    background:var(--amber); color:var(--anthracite);
+    padding:9px 16px; border-radius:30px;
+    font-weight:600; font-size:14px;
+    white-space:nowrap;
+  }
+  .burger{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px;}
+  .burger span{width:22px; height:2px; background:#fff; display:block;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--anthracite);
+    color:#fff;
+    padding:168px 0 96px;
+    position:relative;
+    overflow:hidden;
+  }
+  .blueprint{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size:42px 42px;
+    mask-image: radial-gradient(ellipse 80% 60% at 70% 30%, black 40%, transparent 90%);
+  }
+  .hero-inner{position:relative; z-index:2; display:grid; grid-template-columns:1.15fr 0.85fr; gap:40px; align-items:center;}
+  .hero h1{font-size:clamp(34px, 5vw, 58px); margin:18px 0 22px;}
+  .hero h1 em{font-style:normal; color:var(--amber);}
+  .hero p.lead{font-size:18px; color:#c7ccc7; max-width:520px; margin-bottom:32px;}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 26px; border-radius:8px;
+    font-weight:600; font-size:15px;
+    border:1px solid transparent; cursor:pointer;
+    transition:transform .15s ease, background .2s ease;
+  }
+  .btn-primary{background:var(--amber); color:var(--anthracite);}
+  .btn-primary:hover{transform:translateY(-2px); background:#ffb31c;}
+  .btn-ghost{border-color:rgba(255,255,255,0.35); color:#fff;}
+  .btn-ghost:hover{border-color:#fff; transform:translateY(-2px);}
+
+  .trust-strip{
+    display:flex; gap:0; margin-top:56px;
+    border-top:1px solid var(--line-light);
+    padding-top:26px;
+  }
+  .trust-strip div{flex:1; padding-right:20px;}
+  .trust-strip .num{font-family:'Space Grotesk'; font-size:30px; font-weight:700; color:var(--amber);}
+  .trust-strip .label{font-size:13px; color:#a9afa8; margin-top:2px;}
+
+  /* roof panel visual in hero */
+  .roof-card{
+    position:relative; z-index:2;
+    background:var(--anthracite-2);
+    border:1px solid var(--line-light);
+    border-radius:14px;
+    padding:26px;
+  }
+  .roof-card .tag{font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:.1em; color:#9aa3ab; text-transform:uppercase; margin-bottom:14px;}
+  .panel-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:18px;}
+  .panel-grid div{
+    aspect-ratio:1.4/1;
+    background:linear-gradient(155deg,#2b3742,#1c242c);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:3px;
+    position:relative;
+    overflow:hidden;
+  }
+  .panel-grid div::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(115deg, transparent 40%, rgba(240,162,2,0.35) 50%, transparent 60%);
+    background-size:220% 220%;
+    animation:shine 5s ease-in-out infinite;
+  }
+  .panel-grid div:nth-child(2)::after{animation-delay:.4s;}
+  .panel-grid div:nth-child(3)::after{animation-delay:.8s;}
+  .panel-grid div:nth-child(4)::after{animation-delay:1.2s;}
+  .panel-grid div:nth-child(6)::after{animation-delay:.6s;}
+  @keyframes shine{
+    0%{background-position:200% 0;}
+    60%,100%{background-position:-40% 0;}
+  }
+  .roof-stats{display:flex; justify-content:space-between; border-top:1px solid var(--line-light); padding-top:16px;}
+  .roof-stats div{font-family:'IBM Plex Mono';}
+  .roof-stats .v{color:var(--amber); font-size:19px; font-weight:600;}
+  .roof-stats .k{font-size:10.5px; color:#9aa3ab; text-transform:uppercase; letter-spacing:.08em; margin-top:2px;}
+
+  /* roofline divider */
+  .roofline{height:34px; width:100%; display:block;}
+
+  /* ---------- SECTIONS GENERAL ---------- */
+  section{padding:100px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,40px); margin-top:14px;}
+  .section-head p{color:#4b524d; font-size:16.5px; margin-top:14px;}
+
+  /* ---------- SERVIZI ---------- */
+  .servizi{background:var(--paper);}
+  .serv-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--line); border:1px solid var(--line);}
+  .serv-card{background:var(--paper); padding:34px 26px; transition:background .2s;}
+  .serv-card:hover{background:#fff;}
+  .serv-icon{width:46px; height:46px; margin-bottom:22px;}
+  .serv-card h3{font-size:19px; margin-bottom:10px;}
+  .serv-card p{font-size:14.5px; color:#565d58;}
+  .serv-num{font-family:'IBM Plex Mono'; font-size:12px; color:var(--amber-dim); margin-bottom:16px; display:block;}
+
+  /* ---------- SIMULATORE ---------- */
+  .simulatore{background:var(--anthracite); color:#fff;}
+  .simulatore .section-head p{color:#b7bdb6;}
+  .sim-box{
+    display:grid; grid-template-columns:1fr 1fr; gap:50px;
+    background:var(--anthracite-2);
+    border:1px solid var(--line-light);
+    border-radius:16px;
+    padding:44px;
+    align-items:center;
+  }
+  .sim-visual{display:flex; flex-direction:column; align-items:center; gap:18px;}
+  .class-scale{display:flex; width:100%; border-radius:8px; overflow:hidden; height:14px;}
+  .class-scale span{flex:1;}
+  .class-badge{
+    font-family:'Space Grotesk'; font-weight:700; font-size:54px;
+    width:120px; height:88px; display:flex; align-items:center; justify-content:center;
+    border-radius:10px; color:#fff; transition:background .35s ease;
+  }
+  .class-label{font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#9aa3ab;}
+  .sim-controls label{font-family:'IBM Plex Mono'; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:#9aa3ab; display:block; margin-bottom:14px;}
+  input[type="range"]{
+    -webkit-appearance:none; width:100%; height:6px; border-radius:4px;
+    background:linear-gradient(90deg,#C1443C,#E2672F,#E9A81F,#D6C227,#8FBF4E,#4FA85B,#2E7D46);
+    margin-bottom:26px;
+  }
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:22px; height:22px; border-radius:50%;
+    background:#fff; border:4px solid var(--anthracite); cursor:pointer;
+    box-shadow:0 0 0 2px var(--amber);
+  }
+  .sim-result{display:flex; gap:34px; margin-top:6px;}
+  .sim-result div{flex:1;}
+  .sim-result .v{font-family:'Space Grotesk'; font-size:26px; font-weight:700; color:var(--amber);}
+  .sim-result .k{font-size:12.5px; color:#9aa3ab; margin-top:4px;}
+  .sim-note{font-size:12.5px; color:#7e857e; margin-top:24px; line-height:1.5;}
+
+  /* ---------- CHI SIAMO ---------- */
+  .chisiamo{background:var(--paper-2);}
+  .cs-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center;}
+  .founder-card{
+    background:var(--anthracite); color:#fff; border-radius:16px; padding:38px;
+    position:relative;
+  }
+  .founder-avatar{
+    width:64px; height:64px; border-radius:50%;
+    background:linear-gradient(155deg,var(--amber),#c07200);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk'; font-weight:700; font-size:22px; color:var(--anthracite);
+    margin-bottom:20px;
+  }
+  .founder-card h3{font-size:22px; margin-bottom:2px;}
+  .founder-card .role{font-family:'IBM Plex Mono'; font-size:12px; color:var(--amber); letter-spacing:.06em; margin-bottom:20px;}
+  .founder-card p{color:#c7ccc7; font-size:15px;}
+  .quote-mark{font-family:'Space Grotesk'; font-size:60px; color:rgba(240,162,2,0.35); line-height:0.4; margin-bottom:8px; display:block;}
+  .timeline{border-left:2px solid var(--line); padding-left:28px; display:flex; flex-direction:column; gap:30px;}
+  .tl-item{position:relative;}
+  .tl-item::before{
+    content:''; position:absolute; left:-33.5px; top:4px;
+    width:11px; height:11px; border-radius:50%; background:var(--amber);
+    border:3px solid var(--paper-2);
+  }
+  .tl-item .yr{font-family:'IBM Plex Mono'; font-size:13px; color:var(--amber-dim); font-weight:600;}
+  .tl-item h4{font-size:17px; margin:6px 0 6px;}
+  .tl-item p{font-size:14.5px; color:#565d58;}
+
+  /* ---------- PERCHE ---------- */
+  .perche{background:var(--paper);}
+  .perche-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:30px;}
+  .perche-item{padding:30px 0; border-top:2px solid var(--anthracite);}
+  .perche-item .n{font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--amber-dim); margin-bottom:14px;}
+  .perche-item h3{font-size:18.5px; margin-bottom:10px;}
+  .perche-item p{font-size:14.5px; color:#565d58;}
+
+  /* ---------- CONTATTI ---------- */
+  .contatti{background:var(--anthracite); color:#fff;}
+  .contatti .section-head p{color:#b7bdb6;}
+  .cont-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  .info-block{display:flex; gap:16px; margin-bottom:28px;}
+  .info-icon{width:40px; height:40px; flex-shrink:0; border-radius:9px; background:var(--anthracite-2); border:1px solid var(--line-light); display:flex; align-items:center; justify-content:center;}
+  .info-block h4{font-size:15px; margin-bottom:5px;}
+  .info-block p, .info-block a{font-size:14.5px; color:#c7ccc7;}
+  .info-block a:hover{color:var(--amber);}
+  form{display:flex; flex-direction:column; gap:16px;}
+  .field label{font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#9aa3ab; display:block; margin-bottom:8px;}
+  .field input, .field select, .field textarea{
+    width:100%; background:var(--anthracite-2); border:1px solid var(--line-light);
+    color:#fff; padding:12px 14px; border-radius:8px; font-family:'Work Sans'; font-size:14.5px;
+  }
+  .field textarea{resize:vertical; min-height:90px;}
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--amber); outline:none;}
+  .form-msg{font-size:13.5px; color:var(--amber); display:none; margin-top:4px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--anthracite-2); color:#9aa3ab; padding:34px 0; border-top:1px solid var(--line-light);}
+  .foot-row{display:flex; justify-content:space-between; align-items:center; font-size:13px; flex-wrap:wrap; gap:12px;}
+  .foot-row a{color:#c7ccc7;}
+  .foot-row a:hover{color:var(--amber);}
+
+  .floating-cta{
+    position:fixed; right:24px; bottom:24px; z-index:90;
+    background:var(--amber); color:var(--anthracite);
+    padding:14px 20px; border-radius:30px; font-weight:600; font-size:14px;
+    display:flex; align-items:center; gap:8px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  @media (max-width: 920px){
+    nav.links{display:none;}
+    .burger{display:flex;}
+    .hero-inner{grid-template-columns:1fr;}
+    .roof-card{order:-1;}
+    .trust-strip{flex-wrap:wrap; gap:20px;}
+    .trust-strip div{flex:1 1 40%;}
+    .serv-grid{grid-template-columns:1fr 1fr;}
+    .sim-box{grid-template-columns:1fr; padding:28px;}
+    .cs-grid{grid-template-columns:1fr;}
+    .perche-grid{grid-template-columns:1fr;}
+    .cont-grid{grid-template-columns:1fr;}
+    section{padding:70px 0;}
+  }
+  @media (max-width: 560px){
+    .serv-grid{grid-template-columns:1fr;}
+    .call-pill span.txt{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .panel-grid div::after{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="brand">
+      <span class="name">GRD <span>Edilizia</span></span>
+      <span class="sub">Srl · Alpignano · Torino</span>
+    </a>
+    <nav class="links">
+      <a href="#servizi">Servizi</a>
+      <a href="#simulatore">Efficienza</a>
+      <a href="#chisiamo">Chi siamo</a>
+      <a href="#perche">Perché noi</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+    <a href="tel:+393512079863" class="call-pill">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.2 2.4 3.2 4.4 5.6 5.6l1.9-1.9c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.9c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z" fill="#1B1F23"/></svg>
+      <span class="txt">351 207 9863</span>
+    </a>
+    <button class="burger" aria-label="Apri menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" style="padding-top:168px;">
+    <div class="blueprint"></div>
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">Impresa edile · Alpignano (TO) · dal know-how di una famiglia nell'edilizia</span>
+        <h1>Costruiamo case solide.<br>Le rendiamo <em>efficienti</em>.</h1>
+        <p class="lead">GRD Edilizia Srl segue ogni intervento dalla ristrutturazione muraria all'installazione di pannelli solari e pompe di calore, con un solo referente dal preventivo al collaudo.</p>
+        <div class="cta-row">
+          <a href="#contatti" class="btn btn-primary">Richiedi sopralluogo gratuito</a>
+          <a href="#servizi" class="btn btn-ghost">Guarda i servizi</a>
+        </div>
+        <div class="trust-strip">
+          <div><div class="num">25+</div><div class="label">Anni di esperienza nel settore edile di famiglia</div></div>
+          <div><div class="num">360°</div><div class="label">Edilizia, impianti ed efficientamento in un unico cantiere</div></div>
+          <div><div class="num">TO</div><div class="label">Radicati ad Alpignano, operativi in tutto il Piemonte</div></div>
+        </div>
+      </div>
+
+      <div class="roof-card">
+        <div class="tag">Impianto fotovoltaico · simulazione cantiere</div>
+        <div class="panel-grid">
+          <div></div><div></div><div></div><div></div>
+          <div></div><div></div><div></div><div></div>
+        </div>
+        <div class="roof-stats">
+          <div><div class="v">6.0 kWp</div><div class="k">Potenza tipo</div></div>
+          <div><div class="v">A4</div><div class="k">Classe raggiungibile</div></div>
+          <div><div class="v">↓ 70%</div><div class="k">Bolletta stimata</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="roofline" viewBox="0 0 1180 34" preserveAspectRatio="none"><polyline points="0,34 90,4 180,34 270,4 360,34 450,4 540,34 630,4 720,34 810,4 900,34 990,4 1080,34 1180,4 1180,34 0,34" fill="#EFF2ED"/></svg>
+
+  <!-- SERVIZI -->
+  <section class="servizi" id="servizi">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Cosa facciamo</span>
+        <h2>Quattro competenze, un solo cantiere</h2>
+        <p>Dalla struttura all'energia: seguiamo l'intero percorso di ristrutturazione e riqualificazione energetica dell'abitazione, senza rimpallare la responsabilità tra più ditte.</p>
+      </div>
+    </div>
+    <div class="wrap" style="padding:0;">
+    <div class="serv-grid">
+      <div class="serv-card">
+        <span class="serv-num">01</span>
+        <svg class="serv-icon" viewBox="0 0 48 48" fill="none"><path d="M6 22 24 8l18 14" stroke="#1B1F23" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 19v19h26V19" stroke="#1B1F23" stroke-width="2.4" stroke-linejoin="round"/><rect x="20" y="27" width="8" height="11" stroke="#1B1F23" stroke-width="2.2"/><path d="M4 22h40" stroke="#F0A202" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <h3>Edilizia generale</h3>
+        <p>Ristrutturazioni civili e industriali, opere murarie, demolizioni, ampliamenti e nuove costruzioni seguite in ogni fase del cantiere.</p>
+      </div>
+      <div class="serv-card">
+        <span class="serv-num">02</span>
+        <svg class="serv-icon" viewBox="0 0 48 48" fill="none"><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4.2 4.2M32.8 32.8 37 37M37 11l-4.2 4.2M15.2 32.8 11 37" stroke="#F0A202" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="24" r="9" stroke="#1B1F23" stroke-width="2.4"/></svg>
+        <h3>Efficientamento energetico</h3>
+        <p>Cappotto termico, infissi, coibentazioni e interventi mirati a far salire la classe energetica dell'immobile, con pratiche e bonus fiscali.</p>
+      </div>
+      <div class="serv-card">
+        <span class="serv-num">03</span>
+        <svg class="serv-icon" viewBox="0 0 48 48" fill="none"><rect x="7" y="10" width="34" height="20" rx="1.5" stroke="#1B1F23" stroke-width="2.2"/><path d="M7 17h34M15 10v20M23 10v20M31 10v20" stroke="#1B1F23" stroke-width="1.6"/><path d="M24 30v8M17 42h14" stroke="#F0A202" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <h3>Pannelli fotovoltaici</h3>
+        <p>Progettazione, installazione e messa in servizio di impianti solari residenziali e commerciali, dallo studio dei consumi al collaudo GSE.</p>
+      </div>
+      <div class="serv-card">
+        <span class="serv-num">04</span>
+        <svg class="serv-icon" viewBox="0 0 48 48" fill="none"><rect x="8" y="14" width="20" height="20" rx="2" stroke="#1B1F23" stroke-width="2.2"/><circle cx="18" cy="24" r="5" stroke="#F0A202" stroke-width="2.2"/><path d="M28 20h8M28 28h8M32 16v-4M32 36v-4" stroke="#1B1F23" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <h3>Pompe di calore</h3>
+        <p>Sostituzione di caldaie tradizionali con sistemi aria-acqua ad alta efficienza, integrabili con il fotovoltaico per il massimo risparmio.</p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- SIMULATORE CLASSE ENERGETICA -->
+  <section class="simulatore" id="simulatore">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Prima e dopo</span>
+        <h2>Quanto può salire la classe energetica di casa tua?</h2>
+        <p>Sposta il cursore: mostra l'effetto tipico di cappotto termico, infissi, pompa di calore e fotovoltaico combinati insieme sull'etichetta energetica di un'abitazione media.</p>
+      </div>
+
+      <div class="sim-box">
+        <div class="sim-visual">
+          <div class="class-badge" id="classBadge">G</div>
+          <div class="class-label" id="classLabel">Classe energetica attuale</div>
+          <div class="class-scale">
+            <span style="background:#C1443C"></span>
+            <span style="background:#D45A38"></span>
+            <span style="background:#E2812B"></span>
+            <span style="background:#E9A81F"></span>
+            <span style="background:#B7C24A"></span>
+            <span style="background:#6FB350"></span>
+            <span style="background:#2E7D46"></span>
+          </div>
+        </div>
+        <div>
+          <div class="sim-controls">
+            <label for="slider">Interventi realizzati da GRD Edilizia</label>
+            <input type="range" id="slider" min="0" max="6" value="0" step="1">
+          </div>
+          <div class="sim-result">
+            <div>
+              <div class="v" id="savingVal">0%</div>
+              <div class="k">Riduzione stimata bolletta</div>
+            </div>
+            <div>
+              <div class="v" id="interventVal">Nessuno</div>
+              <div class="k">Intervento simulato</div>
+            </div>
+          </div>
+          <p class="sim-note">Stima indicativa a scopo illustrativo, basata su interventi tipici di riqualificazione. Il valore reale dipende dallo stato di fatto dell'immobile e viene calcolato durante il sopralluogo gratuito.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHI SIAMO -->
+  <section class="chisiamo" id="chisiamo">
+    <div class="wrap cs-grid">
+      <div class="founder-card">
+        <div class="founder-avatar">PP</div>
+        <h3>Giuseppe "Pino" Polichetti</h3>
+        <div class="role">Titolare — GRD Edilizia Srl</div>
+        <span class="quote-mark">"</span>
+        <p>L'edilizia, dopo la famiglia, è la mia ragione di vita: continuiamo un lavoro iniziato tra impasto e ponteggi, oggi con un occhio rivolto all'efficienza energetica.</p>
+      </div>
+      <div>
+        <span class="eyebrow">Chi siamo</span>
+        <h2 style="margin-top:14px; font-size:clamp(26px,3vw,34px);">Un'azienda di famiglia, cresciuta cantiere dopo cantiere</h2>
+        <div class="timeline" style="margin-top:34px;">
+          <div class="tl-item">
+            <div class="yr">1998</div>
+            <h4>Gli inizi nell'azienda di famiglia</h4>
+            <p>Pino Polichetti muove i primi passi nell'edilizia lavorando come catramista e asfaltista, occupandosi di reti fognarie e pavimentazioni.</p>
+          </div>
+          <div class="tl-item">
+            <div class="yr">2016</div>
+            <h4>Esperienza europea</h4>
+            <p>Un percorso di progettazione e internazionalizzazione d'impresa arricchisce il know-how tecnico e gestionale portato poi in azienda.</p>
+          </div>
+          <div class="tl-item">
+            <div class="yr">Oggi</div>
+            <h4>GRD Edilizia Srl</h4>
+            <p>Con sede ad Alpignano (TO), l'azienda affianca alle opere edili tradizionali i servizi di efficientamento energetico, fotovoltaico e pompe di calore.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERCHE -->
+  <section class="perche" id="perche">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Perché sceglierci</span>
+        <h2>Un interlocutore solo, dal preventivo al collaudo</h2>
+      </div>
+      <div class="perche-grid">
+        <div class="perche-item">
+          <div class="n">— Esperienza</div>
+          <h3>Radici nell'edilizia storica</h3>
+          <p>Competenze costruite in oltre due decenni di cantieri, tra opere murarie, impianti e infrastrutture.</p>
+        </div>
+        <div class="perche-item">
+          <div class="n">— Sopralluogo</div>
+          <h3>Preventivo gratuito e chiaro</h3>
+          <p>Analizziamo l'immobile, individuiamo gli interventi prioritari e presentiamo un preventivo dettagliato, senza sorprese.</p>
+        </div>
+        <div class="perche-item">
+          <div class="n">— Pratiche</div>
+          <h3>Supporto su bonus ed incentivi</h3>
+          <p>Ti accompagniamo nella verifica delle agevolazioni fiscali disponibili per ristrutturazione ed efficientamento energetico.</p>
+        </div>
+        <div class="perche-item">
+          <div class="n">— Squadra unica</div>
+          <h3>Edilizia e impianti insieme</h3>
+          <p>Muratori, installatori fotovoltaici e tecnici delle pompe di calore lavorano sullo stesso cantiere, con tempi coordinati.</p>
+        </div>
+        <div class="perche-item">
+          <div class="n">— Territorio</div>
+          <h3>Presenza radicata in Piemonte</h3>
+          <p>Sede operativa ad Alpignano, a pochi minuti da Torino, Rivoli, Collegno e Pianezza.</p>
+        </div>
+        <div class="perche-item">
+          <div class="n">— Trasparenza</div>
+          <h3>Aggiornamenti costanti</h3>
+          <p>Ti teniamo informato sull'avanzamento dei lavori dal primo sopralluogo fino al collaudo finale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATTI -->
+  <section class="contatti" id="contatti">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Contatti</span>
+        <h2>Parliamo del tuo progetto</h2>
+        <p>Richiedi un sopralluogo gratuito: ti ricontattiamo per fissare un appuntamento in cantiere o in ufficio.</p>
+      </div>
+      <div class="cont-grid">
+        <div>
+          <div class="info-block">
+            <div class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z" stroke="#F0A202" stroke-width="1.8"/><circle cx="12" cy="9" r="2.4" stroke="#F0A202" stroke-width="1.8"/></svg></div>
+            <div>
+              <h4>Sede operativa</h4>
+              <p>Via Migliarone, 21c — 10091 Alpignano (TO), Piemonte</p>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.2 2.4 3.2 4.4 5.6 5.6l1.9-1.9c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.9c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z" stroke="#F0A202" stroke-width="1.6"/></svg></div>
+            <div>
+              <h4>Telefono</h4>
+              <a href="tel:+393512079863">351 207 9863</a>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#F0A202" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="#F0A202" stroke-width="1.7"/></svg></div>
+            <div>
+              <h4>Email</h4>
+              <a href="mailto:info@grdedilizia.it">info@grdedilizia.it</a>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#F0A202" stroke-width="1.7"/><path d="M4 10h16M10 4v16" stroke="#F0A202" stroke-width="1.2"/></svg></div>
+            <div>
+              <h4>Orari</h4>
+              <p>Lunedì – Venerdì, 8:00 – 18:00 · Sabato su appuntamento</p>
+            </div>
+          </div>
+        </div>
+
+        <form id="contactForm">
+          <div class="field">
+            <label for="nome">Nome e cognome</label>
+            <input type="text" id="nome" name="nome" required>
+          </div>
+          <div class="field">
+            <label for="telefono">Telefono</label>
+            <input type="tel" id="telefono" name="telefono" required>
+          </div>
+          <div class="field">
+            <label for="servizio">Servizio di interesse</label>
+            <select id="servizio" name="servizio">
+              <option>Edilizia generale</option>
+              <option>Efficientamento energetico</option>
+              <option>Pannelli fotovoltaici</option>
+              <option>Pompa di calore</option>
+              <option>Non so ancora, ho bisogno di un consiglio</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="messaggio">Descrivi il progetto</label>
+            <textarea id="messaggio" name="messaggio" placeholder="Es. Vorrei un preventivo per il rifacimento del tetto e l'installazione di pannelli solari..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-content:center;">Invia richiesta</button>
+          <p class="form-msg" id="formMsg">Grazie! La tua richiesta è stata registrata: ti ricontatteremo al più presto.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>© <span id="year"></span> GRD Edilizia Srl — Alpignano (TO). P.IVA su richiesta in sede.</span>
+    <span><a href="tel:+393512079863">351 207 9863</a> · <a href="mailto:info@grdedilizia.it">info@grdedilizia.it</a></span>
+  </div>
+</footer>
+
+<a href="#contatti" class="floating-cta">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="#1B1F23" stroke-width="2.4" stroke-linecap="round"/></svg>
+  Preventivo gratuito
+</a>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile menu (simple toggle showing links stacked)
+  const burger = document.querySelector('.burger');
+  const links = document.querySelector('nav.links');
+  burger.addEventListener('click', () => {
+    if(links.style.display === 'flex'){
+      links.style.display = 'none';
+    } else {
+      links.style.display = 'flex';
+      links.style.position = 'absolute';
+      links.style.top = '72px';
+      links.style.left = '0';
+      links.style.right = '0';
+      links.style.flexDirection = 'column';
+      links.style.background = '#1B1F23';
+      links.style.padding = '20px 28px';
+      links.style.gap = '18px';
+    }
+  });
+
+  // Energy class simulator
+  const classes = [
+    {label:'G', color:'#C1443C', saving:0,  step:'Nessun intervento'},
+    {label:'E', color:'#E2812B', saving:18, step:'+ Cappotto termico'},
+    {label:'D', color:'#E9A81F', saving:32, step:'+ Sostituzione infissi'},
+    {label:'C', color:'#D6C227', saving:45, step:'+ Pompa di calore'},
+    {label:'B', color:'#8FBF4E', saving:58, step:'+ Impianto fotovoltaico'},
+    {label:'A', color:'#4FA85B', saving:68, step:'+ Ottimizzazione consumi'},
+    {label:'A4',color:'#2E7D46', saving:76, step:'Casa a energia quasi zero'}
+  ];
+  const slider = document.getElementById('slider');
+  const badge = document.getElementById('classBadge');
+  const label = document.getElementById('classLabel');
+  const savingVal = document.getElementById('savingVal');
+  const interventVal = document.getElementById('interventVal');
+
+  function updateSim(v){
+    const c = classes[v];
+    badge.textContent = c.label;
+    badge.style.background = c.color;
+    label.textContent = 'Classe energetica stimata';
+    savingVal.textContent = c.saving + '%';
+    interventVal.textContent = c.step;
+  }
+  slider.addEventListener('input', e => updateSim(parseInt(e.target.value)));
+  updateSim(0);
+
+  // Contact form (front-end only)
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('formMsg').style.display = 'block';
+    this.reset();
+  });
+</script>
+</body>
+</html>
